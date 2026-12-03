@@ -80,36 +80,93 @@ function render() {
     return card;
   }));
 }
-async function loadDay() {
-  if (!$('date').value) return;
-  activeRequest?.abort();
-  const controller = activeRequest = new AbortController();
-  const date = new Date($('date').value+'T12:00:00');
-  const key = $('date').value.slice(5).replace('-','/');
-  for (const [id,format] of [['month','long'],['day','numeric'],['weekday','long']])
-    $(id).textContent = date.toLocaleDateString('es',{[id]:format});
-  favoritesOnly=false;rows=[];note='Consultando Wikipedia…';$('period').value='';render();
-  const sources = ['es','en'].map(lang=>({lang,url:'https://api.wikimedia.org/feed/v1/wikipedia/'+lang+'/onthisday/all/'+key}));
-  if (key==='12/03') sources.push({lang:'es',url:'./12-03.json',snapshot:true});
-  let result = cache.get(key);
-  for (const source of sources) {
-    if (result) break;
-    const attempt = new AbortController();
-    const cancel = ()=>attempt.abort();
-    controller.signal.addEventListener('abort',cancel);
-    const timer = setTimeout(cancel,8000);
-    try {
-      const response = await fetch(source.url,{signal:attempt.signal});
-      if (!response.ok) throw Error();
-      result = {rows:normalize(await response.json(),key,source.lang),note:source.snapshot?'Copia guardada de Wikipedia':source.lang==='en'?'Contenido en inglés':''};
-      if (!source.snapshot) cache.set(key,result);
-    } catch {} finally { clearTimeout(timer); controller.signal.removeEventListener('abort',cancel); }
-    if (controller.signal.aborted) return;
+const WIKIMEDIA_FEED_URL = 'https://api.wikimedia.org/feed/v1/wikipedia';
+const REQUEST_TIMEOUT_MS = 8000;
+
+function daySources(monthDay) {
+  const sources = ['es', 'en'].map(lang => ({
+    lang,
+    url: `${WIKIMEDIA_FEED_URL}/${lang}/onthisday/all/${monthDay}`,
+    note: lang === 'en' ? 'Contenido en inglés' : ''
+  }));
+
+  if (monthDay === '12/03') {
+    sources.push({
+      lang: 'es',
+      url: './12-03.json',
+      snapshot: true,
+      note: 'Copia guardada de Wikipedia'
+    });
   }
-  rows=result?.rows || [];note=result?.note ?? 'No se pudo consultar Wikipedia.';
+  return sources;
+}
+
+async function fetchFeed(url, signal) {
+  const request = new AbortController();
+  const cancel = () => request.abort();
+  signal.addEventListener('abort', cancel);
+  const timer = setTimeout(cancel, REQUEST_TIMEOUT_MS);
+
+  try {
+    const response = await fetch(url, { signal: request.signal });
+    if (!response.ok) throw new Error(`Error HTTP ${response.status}`);
+    return await response.json();
+  } finally {
+    clearTimeout(timer);
+    signal.removeEventListener('abort', cancel);
+  }
+}
+
+async function getDayEvents(monthDay, signal) {
+  if (cache.has(monthDay)) return cache.get(monthDay);
+
+  const sources = daySources(monthDay);
+  for (const source of sources) {
+    try {
+      const feed = await fetchFeed(source.url, signal);
+      const result = {
+        rows: normalize(feed, monthDay, source.lang),
+        note: source.note
+      };
+      if (!source.snapshot) cache.set(monthDay, result);
+      return result;
+    } catch {
+      // Al cambiar de fecha, se cancela la búsqueda. Para otros fallos, se prueba la siguiente fuente.
+      if (signal.aborted) return null;
+    }
+  }
+  return null;
+}
+
+async function loadDay() {
+  const selectedDate = $('date').value;
+  if (!selectedDate) return;
+
+  activeRequest?.abort();
+  const controller = new AbortController();
+  activeRequest = controller;
+
+  const date = new Date(selectedDate + 'T12:00:00');
+  const monthDay = selectedDate.slice(5).replace('-', '/');
+  for (const [id, format] of [['month', 'long'], ['day', 'numeric'], ['weekday', 'long']]) {
+    $(id).textContent = date.toLocaleDateString('es', { [id]: format });
+  }
+  favoritesOnly = false;
+  rows = [];
+  note = 'Consultando Wikipedia…';
+  $('period').value = '';
+  render();
+
+  const result = await getDayEvents(monthDay, controller.signal);
+  if (controller.signal.aborted) return;
+
+  rows = result?.rows ?? [];
+  note = result?.note ?? 'No se pudo consultar Wikipedia.';
   render();
   if (!result && !favoritesOnly) {
-    const retry=element('button','Reintentar');retry.onclick=loadDay;$('status').append(' ',retry);
+    const retry = element('button', 'Reintentar');
+    retry.onclick = loadDay;
+    $('status').append(' ', retry);
   }
 }
 for (const [key,label] of Object.entries(categories)) {
