@@ -1,1 +1,305 @@
-*{box-sizing:border-box}body{margin:0;color:#202e29;background:#faf9f4;font:1rem/1.55 "Segoe UI",sans-serif}header{background:#173f36;color:#fff}.bar,main,footer{width:min(1120px,92%);margin:auto}.bar,.actions,.filters,footer{display:flex;align-items:center;gap:1rem}.bar,footer{justify-content:space-between;padding:1rem 0}.brand{font: bold 1.8rem Georgia,serif}.brand span{color:#e0bd72}button,input,select{font:inherit}button,select,input[type=date]{cursor:pointer}button{border:1px solid #aab9ad;background:transparent;color:inherit;border-radius:5px;padding:.5rem .9rem}button:hover,a:hover{background:#e7eade;color:#173f36}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #cb802e;outline-offset:3px}#count{margin-left:.4rem;color:#e4cd91}.hero{display:flex;align-items:center;justify-content:space-between;padding:3.2rem 4%;gap:2rem;background:radial-gradient(ellipse at top right,#eae9d6,transparent 65%),#f3f1e6;border-bottom:1px solid #babdaa}.eyebrow,.calendar span{font-weight:700;letter-spacing:.16em;font-size:.8rem;color:#875128}h1,h2,.year{font-family:Georgia,serif;font-weight:normal}h1{letter-spacing:-.055em;font-size:clamp(3rem,6.5vw,5.7rem);line-height:1.04;margin:.75rem 0}.intro{color:#54615b;margin:.8rem 0 1.6rem}.date,.filters label{display:flex;flex-direction:column;font-size:.86rem;font-weight:600;gap:.25rem}.actions{align-items:end;flex-wrap:wrap}input,select{background:#fffefa;border:1px solid #aeb5a8;color:inherit;border-radius:4px;padding:.55rem .7rem;min-height:2.8rem;font-size:1rem}#random{background:#214d40;color:white;min-height:2.8rem}.calendar{width:185px;flex-shrink:0;background:#fffdf4;transform:rotate(4deg);box-shadow:3px 4px 0 #d0cdbb,6px 8px 0 #dedac8,0 15px 25px #313a2920;text-align:center;border:1px solid #b8b8a4;padding-bottom:.75rem}.calendar span{display:block;background:#974a33;color:white;padding:.55rem;text-transform:uppercase}.calendar strong{display:block;font:5.8rem/1.25 Georgia;color:#204d40}.calendar i{font-family:Georgia;color:#645e50}nav{display:flex;overflow-x:auto;border-bottom:1px solid #b5beb3}nav button{border:0;border-radius:0;padding:1rem .95rem;white-space:nowrap}button[aria-pressed=true]{box-shadow:inset 0 -3px #a45b38;font-weight:700}.archive{max-width:900px;margin:2rem auto 4rem}h2{font-size:clamp(1.9rem,4vw,2.8rem);line-height:1.1;margin:0 0 1.5rem}.filters{align-items:end}.filters label:first-child{flex:1}#status{color:#5a645c;font-size:.9rem}.entry{display:grid;grid-template-columns:6rem 1fr auto;gap:1.4rem;align-items:start;border-top:1px solid #cbd0c4;padding:1.4rem 0}.year{font-size:1.65rem;color:#8e492e}.entry p{margin:0 0 .75rem}.entry img{width:110px;height:90px;object-fit:cover;border-radius:4px}.entry a{font-weight:600;color:#22513e}.save{font-size:.88rem;padding:.25rem .6rem;margin-right:1rem}.entry:focus{outline:2px solid #9f6a3e;outline-offset:3px}footer{border-top:1px solid #ccd0c5;color:#526154}footer span{font-size:.9rem}@media(max-width:650px){.hero{padding:2rem 4%}.calendar{display:none}.bar{padding:.65rem 0}.filters{flex-wrap:wrap}.filters label{min-width:0}.filters input,.filters select{max-width:100%}.entry{grid-template-columns:1fr;gap:.35rem}.entry img{width:auto;max-width:100%;height:100px}.actions{gap:.5rem}nav button{padding:.85rem .65rem}}
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  color: #202e29;
+  background: #faf9f4;
+  font: 1rem/1.55 "Segoe UI",sans-serif;
+}
+
+header {
+  background: #173f36;
+  color: #fff;
+}
+
+.bar,main,footer {
+  width: min(1120px,92%);
+  margin: auto;
+}
+
+.bar,.actions,.filters,footer {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.bar,footer {
+  justify-content: space-between;
+  padding: 1rem 0;
+}
+
+.brand {
+  font:  bold 1.8rem Georgia,serif;
+}
+
+.brand span {
+  color: #e0bd72;
+}
+
+button,input,select {
+  font: inherit;
+}
+
+button,select,input[type=date] {
+  cursor: pointer;
+}
+
+button {
+  border: 1px solid #aab9ad;
+  background: transparent;
+  color: inherit;
+  border-radius: 5px;
+  padding: .5rem .9rem;
+}
+
+button:hover,a:hover {
+  background: #e7eade;
+  color: #173f36;
+}
+
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible {
+  outline: 3px solid #cb802e;
+  outline-offset: 3px;
+}
+
+#count {
+  margin-left: .4rem;
+  color: #e4cd91;
+}
+
+.hero {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3.2rem 4%;
+  gap: 2rem;
+  background: radial-gradient(ellipse at top right,#eae9d6,transparent 65%),#f3f1e6;
+  border-bottom: 1px solid #babdaa;
+}
+
+.eyebrow,.calendar span {
+  font-weight: 700;
+  letter-spacing: .16em;
+  font-size: .8rem;
+  color: #875128;
+}
+
+h1,h2,.year {
+  font-family: Georgia,serif;
+  font-weight: normal;
+}
+
+h1 {
+  letter-spacing: -.055em;
+  font-size: clamp(3rem,6.5vw,5.7rem);
+  line-height: 1.04;
+  margin: .75rem 0;
+}
+
+.intro {
+  color: #54615b;
+  margin: .8rem 0 1.6rem;
+}
+
+.date,.filters label {
+  display: flex;
+  flex-direction: column;
+  font-size: .86rem;
+  font-weight: 600;
+  gap: .25rem;
+}
+
+.actions {
+  align-items: end;
+  flex-wrap: wrap;
+}
+
+input,select {
+  background: #fffefa;
+  border: 1px solid #aeb5a8;
+  color: inherit;
+  border-radius: 4px;
+  padding: .55rem .7rem;
+  min-height: 2.8rem;
+  font-size: 1rem;
+}
+
+#random {
+  background: #214d40;
+  color: white;
+  min-height: 2.8rem;
+}
+
+.calendar {
+  width: 185px;
+  flex-shrink: 0;
+  background: #fffdf4;
+  transform: rotate(4deg);
+  box-shadow: 3px 4px 0 #d0cdbb,6px 8px 0 #dedac8,0 15px 25px #313a2920;
+  text-align: center;
+  border: 1px solid #b8b8a4;
+  padding-bottom: .75rem;
+}
+
+.calendar span {
+  display: block;
+  background: #974a33;
+  color: white;
+  padding: .55rem;
+  text-transform: uppercase;
+}
+
+.calendar strong {
+  display: block;
+  font: 5.8rem/1.25 Georgia;
+  color: #204d40;
+}
+
+.calendar i {
+  font-family: Georgia;
+  color: #645e50;
+}
+
+nav {
+  display: flex;
+  overflow-x: auto;
+  border-bottom: 1px solid #b5beb3;
+}
+
+nav button {
+  border: 0;
+  border-radius: 0;
+  padding: 1rem .95rem;
+  white-space: nowrap;
+}
+
+button[aria-pressed=true] {
+  box-shadow: inset 0 -3px #a45b38;
+  font-weight: 700;
+}
+
+.archive {
+  max-width: 900px;
+  margin: 2rem auto 4rem;
+}
+
+h2 {
+  font-size: clamp(1.9rem,4vw,2.8rem);
+  line-height: 1.1;
+  margin: 0 0 1.5rem;
+}
+
+.filters {
+  align-items: end;
+}
+
+.filters label:first-child {
+  flex: 1;
+}
+
+#status {
+  color: #5a645c;
+  font-size: .9rem;
+}
+
+.entry {
+  display: grid;
+  grid-template-columns: 6rem 1fr auto;
+  gap: 1.4rem;
+  align-items: start;
+  border-top: 1px solid #cbd0c4;
+  padding: 1.4rem 0;
+}
+
+.year {
+  font-size: 1.65rem;
+  color: #8e492e;
+}
+
+.entry p {
+  margin: 0 0 .75rem;
+}
+
+.entry img {
+  width: 110px;
+  height: 90px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.entry a {
+  font-weight: 600;
+  color: #22513e;
+}
+
+.save {
+  font-size: .88rem;
+  padding: .25rem .6rem;
+  margin-right: 1rem;
+}
+
+.entry:focus {
+  outline: 2px solid #9f6a3e;
+  outline-offset: 3px;
+}
+
+footer {
+  border-top: 1px solid #ccd0c5;
+  color: #526154;
+}
+
+footer span {
+  font-size: .9rem;
+}
+
+@media(max-width:650px) {
+  .hero {
+    padding: 2rem 4%;
+  }
+
+  .calendar {
+    display: none;
+  }
+
+  .bar {
+    padding: .65rem 0;
+  }
+
+  .filters {
+    flex-wrap: wrap;
+  }
+
+  .filters label {
+    min-width: 0;
+  }
+
+  .filters input,.filters select {
+    max-width: 100%;
+  }
+
+  .entry {
+    grid-template-columns: 1fr;
+    gap: .35rem;
+  }
+
+  .entry img {
+    width: auto;
+    max-width: 100%;
+    height: 100px;
+  }
+
+  .actions {
+    gap: .5rem;
+  }
+
+  nav button {
+    padding: .85rem .65rem;
+  }
+
+}
+
+nav[hidden] {
+  display: none;
+}
