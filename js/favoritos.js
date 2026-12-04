@@ -2,21 +2,30 @@ import { categories } from './api.js';
 
 const storageKey = 'almanaque.favoritos';
 
+function isStoredEntry(entry) {
+  return typeof entry?.id === 'string'
+    && typeof entry.text === 'string'
+    && typeof entry.key === 'string'
+    && /^\d{2}\/\d{2}$/.test(entry.key)
+    && Object.hasOwn(categories, entry.category);
+}
+
 export function readFavorites() {
   try {
     const stored = JSON.parse(localStorage.getItem(storageKey));
-    if (Array.isArray(stored)) {
-      return stored.filter(item => item && typeof item.text === 'string' && Object.hasOwn(categories, item.category));
-    }
+    return Array.isArray(stored) ? stored.filter(isStoredEntry) : [];
   } catch {
-    // El almacenamiento puede estar bloqueado o contener datos dañados.
+    // Algunos navegadores bloquean el almacenamiento incluso al leerlo.
+    return [];
   }
-  return [];
 }
 
 export function toggleFavorite(favorites, entry) {
-  const saved = favorites.some(item => item.id === entry.id);
-  const updated = saved ? favorites.filter(item => item.id !== entry.id) : [...favorites, entry];
+  const alreadySaved = favorites.some(favorite => favorite.id === entry.id);
+  const updated = alreadySaved
+    ? favorites.filter(favorite => favorite.id !== entry.id)
+    : [...favorites, entry];
+
   try {
     localStorage.setItem(storageKey, JSON.stringify(updated));
     return { updated, persisted: true };
