@@ -1,16 +1,6 @@
 # Fechas Históricas
 
-Almanaque de efemérides de Wikipedia. Elige una fecha para explorar eventos, nacimientos, fallecimientos y festividades. Puedes buscar por texto, filtrar por siglo y guardar favoritos.
-
-## Ejecutar en local
-
-Desde la raíz del proyecto, con Python 3 instalado, ejecuta:
-
-```sh
-python -m http.server 8000 --bind 127.0.0.1
-```
-
-Abre http://localhost:8000 en el navegador. La página usa módulos JavaScript y se sirve directamente desde la raíz.
+Almanaque de Wikipedia. Elige una fecha para explorar eventos, nacimientos, fallecimientos y festividades. Puedes buscar por texto, filtrar por siglo y guardar favoritos.
 
 ## Dónde está cada parte
 
@@ -27,7 +17,7 @@ Abre http://localhost:8000 en el navegador. La página usa módulos JavaScript y
 | `assets/img/.gitkeep` | Permite incluir la carpeta vacía en Git |
 | `.gitignore` | Excluye dependencias locales, registros y archivos del sistema |
 | `.openai/hosting.json` | Indica que el sitio estático se sirve desde la raíz |
-| `README.md` | Instrucciones de ejecución y recorrido por el código |
+| `README.md` | Descripción del proyecto y recorrido por el código |
 
 ## Seguir una consulta en el código
 
