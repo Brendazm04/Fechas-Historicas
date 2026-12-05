@@ -1,3 +1,4 @@
+//Consumo y procesamiento de la API.
 export const categories = {
   events: 'Eventos',
   births: 'Nacimientos',

@@ -1,3 +1,4 @@
+//Búsqueda, filtrado y ordenamiento.
 function centuryOf(year) {
   if (year == null) return null;
   return Math.sign(year) * Math.ceil(Math.abs(year) / 100);

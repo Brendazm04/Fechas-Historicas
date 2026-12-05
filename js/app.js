@@ -2,6 +2,7 @@ import { categories, getDayEvents } from './api.js';
 import { readFavorites, toggleFavorite } from './favoritos.js';
 import { byId, focusFavoriteButton, focusRandomCard, showCalendar, showResults } from './interfaz.js';
 
+//Control principal y coordinación de módulos.
 const state = {
   category: 'events',
   monthDay: '',

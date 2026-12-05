@@ -1,3 +1,4 @@
+//Gestión de favoritos mediante LocalStorage.
 import { categories } from './api.js';
 
 const storageKey = 'almanaque.favoritos';

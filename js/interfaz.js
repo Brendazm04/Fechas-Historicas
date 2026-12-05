@@ -1,3 +1,4 @@
+//Presentación dinámica de resultados.
 import { categories, safeUrl } from './api.js';
 import { availableCenturies, filterEntries } from './filtros.js';
 
